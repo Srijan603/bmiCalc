@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        *{
+          box-sizing: border-box;
+         margin: 0;
+          padding: 0;
+       }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f0f0f0c6;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+           
+        }
+
+        .label1 {
+            display: block;
+            margin-top: 10px;
+          
+        }
+
+        #height {
+            margin-top: 10px;
+            padding : 5px;
+            border-radius: 5px;
+                border: 1px solid #ccc;
+                min-width: 100%;
+        }
+
+       #height:active, #height:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+
+        #height:hover {
+            border-color: #4CAF50;
+            box-shadow: 0 0px 8px #999;
+        }
+        #weight {
+            margin-top: 10px;
+            padding : 5px;
+            border-radius: 5px;
+                border: 1px solid #ccc;
+            min-width: 100%;
+        }
+        #weight:active, #weight:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+
+        #weight:hover {
+            border-color: #4CAF50;
+            box-shadow: 0 0px 8px #999;
+        }
+        .btn {
+            padding: 10px 40px;
+            font-size: 1em;
+            cursor: pointer;
+            border-radius: 5px;
+             background-color: #4CAF50;
+                color: white;
+            border-color: #4CAF50;
+            border-width: 2px;
+             margin-top: 10px;
+            
+            outline: none;
+
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+            border-color: #45a049;
+            box-shadow: 0 0px 8px #999;
+        }
+
+        .btn:active {
+            background-color: #3e8e41;
+            border-color: #3e8e41;
+            box-shadow: 0 0px 4px #666;
+        }
+        .BMI-result {
+            font-size: 1.5em;
+            margin-top: 20px;
+        }
+        .category {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 10px;
+            }
+            label {
+                font-size: 1em;
+            }
+            .btn {
+                width: 100%;
+                font-size: 1.2em;
+            }
+        }
+
+        
+        .result-container {
+           
+            width: 250px;
+            height: 250px;
+            
+            
+            border-radius: 50%;
+            background-color: #ffffff;
+            margin: 50px auto;
+            
+          
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            box-shadow: 0 0 15px rgba(216, 156, 207, 0.787), 0 0 30px rgba(216, 156, 207, 0.787), 0 0 45px rgba(216, 156, 207, 0.787);
+        }
+        
+
+        .parent {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+           height: 350px;
+        }
+
+        .BMI-result {
+            font-size: 50px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .category-container {
+            text-align: center;
+            margin-top: 20px;
+
+        }
+
+        .category {
+            font-size: 2em;
+            margin-top: 10px;
+            font-family: 'Arial Black', Arial, sans-serif;
+             color: #333;
+        }
+
+    </style>
+</head>
+<body>
+ <div class="container">
+    <label class="form-label" for="weight">Weight (kg):</label><input type="number" id="weight" name="weight"><br><br>
+    <label class="form-label1" for="height">Height (m):</label><input type="number" id="height" name="height"><br><br>
+    <div class='btn-container'>
+        <button class="btn" onclick="calculateBMI()">Calculate BMI</button>
+    </div>
+    <p class="BMI-error" id="error"></p>
+    
+ </div>
+    
+    <script> 
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+
+            if (isNaN(weight) || isNaN(height) || height <= 0 || weight <= 0) {
+                document.getElementById('error').innerHTML = 'Please enter valid values.';
+                return;
+            }
+
+            const bmi = weight / (height * height);
+            document.querySelector('body').innerHTML =
+             `<div class="parent">
+                <div class="result-container">
+                    <p class="BMI-result">${bmi.toFixed(2)}</p>
+                </div>
+            </div>`;
+
+            let category = '';
+            if (bmi < 18.5) {
+                category = 'Underweight';
+                document.querySelector('body').style.backgroundColor = '#AED6F1';
+                document.querySelector('.result-container').style.boxShadow = '0 0 15px rgba(174, 214, 241, 0.515), 0 0 30px rgba(174, 214, 241, 0.515), 0 0 45px rgba(174, 214, 241, 0.515)';
+            } else if (bmi > 18.5 && bmi < 25) {
+                category = 'Normal weight';
+                document.querySelector('body').style.backgroundColor = '#A9DFBF';
+                document.querySelector('.result-container').style.boxShadow = '0 0 15px rgba(169, 24, 106, 0.515), 0 0 30px rgba(169, 24, 106, 0.515), 0 0 45px rgba(169, 24, 106, 0.515)';
+            } else if (bmi > 25 && bmi < 30) {
+                category = 'Overweight';
+                document.querySelector('body').style.backgroundColor = '#FAD7A0';
+                document.querySelector('.result-container').style.boxShadow = '0 0 15px rgba(250, 215, 160, 0.515), 0 0 30px rgba(250, 215, 160, 0.515), 0 0 45px rgba(250, 215, 160, 极好)';
+            } else {
+                category = 'Obesity';
+                document.querySelector('body').style.backgroundColor = '#F1948A';
+                document.querySelector('.result-container').style.boxShadow = ' 0 15px rgba(241, 148, 138, 0.515), 0 0 30px rgba(241, 148, 138, 0.515), 0 0 45px rgba(241, 148, 138, 0.515)';
+            }
+            document.querySelector('body').innerHTML += `<div class="category-container">
+                <p class="category">Category: ${category}</p>
+            </div>`;
+        }
+    </script>
+</body>
+</html>
